@@ -1,0 +1,19 @@
+Phần A - Báo cáo phân tích và thiết kế (Nộp file PDF/Word)
+Phân tích (I/O): Định nghĩa rõ các tham số đầu vào (Input) từ URL (Query Parameters) mà Controller cần nhận và các dữ liệu (Output) cần đóng gói vào Model để truyền xuống View (JSP/Thymeleaf)
+Đề xuất giải pháp: Trình bày ngắn gọn bạn sẽ dùng interface/class nào của Spring Data JPA (Page, Pageable, Sort) để giải quyết yêu cầu phân trang và sắp xếp
+Thiết kế luồng xử lý: Vẽ lưu đồ hoặc viết tuần tự các bước xử lý đi từ: Trình duyệt (chứa URL) -> Controller (Nhận tham số) -> Service (Xử lý bẫy lỗi logic) -> Repository
+ (Truy vấn DB) -> Controller (Gắn vào Model) -> Giao diện View
+ Hệ thống cần xây dựng chức năng tra cứu lịch sử đơn hàng theo userId với hỗ trợ lọc, phân trang và sắp xếp.
+ Controller nhận các tham số từ URL như: userId, page, size, status, sortBy và direction.
+ Trong đó, status dùng để lọc trạng thái đơn hàng, page và size phục vụ phân trang, sortBy và direction dùng để sắp xếp dữ liệu.
+ Dữ liệu trả về cho View bao gồm danh sách đơn hàng, trang hiện tại, tổng số trang và tổng số bản ghi.
+ Giải pháp sử dụng Spring Data JPA với các thành phần chính là Page, Pageable và Sort.
+ Page giúp chứa dữ liệu và thông tin phân trang, Pageable dùng để cấu hình trang và kích thước, Sort dùng để sắp xếp.
+ Luồng xử lý bắt đầu từ trình duyệt gửi request lên Controller.
+ Controller nhận tham số và chuyển xuống Service.
+ Service xử lý logic và kiểm tra các trường hợp lỗi như page âm hoặc sortBy không hợp lệ.
+ Sau đó tạo Pageable và gọi Repository để truy vấn dữ liệu.
+ Repository trả về Page<Order>, Service nhận kết quả và trả lại cho Controller.
+ Controller đưa dữ liệu vào Model để truyền xuống View.
+ View hiển thị danh sách đơn hàng, nút phân trang và chức năng lọc.
+ Việc kiểm tra và xử lý lỗi giúp hệ thống không bị crash và đảm bảo luôn trả về dữ liệu hợp lệ cho người dùng.
